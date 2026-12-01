@@ -111,7 +111,7 @@ defineExpose({ reset })
 <template>
   <section class="place-search" aria-labelledby="add-place-heading">
     <h2 id="add-place-heading">Add a place</h2>
-    <p class="section-note">Search by name or double-click the map.</p>
+    <p class="section-note">Search for a city or location, or double-click anywhere on the map.</p>
     <label class="place-search-label" for="place-search-input">Place name</label>
     <input
       id="place-search-input"

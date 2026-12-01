@@ -36,7 +36,7 @@ test('adds, compares, removes, and restores visited places', async ({ page }) =>
 
   await expect(page.getByRole('heading', { name: 'Cardinally.' })).toBeVisible()
   await expect(page.getByTestId('box-area')).toHaveText('0 km²')
-  await expect(page.getByText('Search by name or double-click the map.')).toBeVisible()
+  await expect(page.getByText('Search for a city or location, or double-click anywhere on the map.')).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Places visited' })).toHaveCount(0)
   await expect(page.getByRole('link', { name: 'Photon' })).toBeVisible()
 
@@ -61,7 +61,7 @@ test('adds, compares, removes, and restores visited places', async ({ page }) =>
   await expect(page.getByRole('alert')).toContainText('already on your map')
   await expect(page.getByRole('button', { name: /^Place visited at/ })).toHaveCount(2)
 
-  await page.getByRole('button', { name: 'Fit box' }).click()
+  await page.getByRole('button', { name: 'Fit to your places' }).click()
   const desktopBox = await page
     .locator('.leaflet-overlay-pane path')
     .last()
@@ -78,14 +78,14 @@ test('adds, compares, removes, and restores visited places', async ({ page }) =>
 
   await page.reload()
   await expect(page.getByRole('button', { name: /^Place visited at/ })).toHaveCount(1)
-  await expect(page.getByText('Visits are saved in this browser.')).toBeVisible()
+  await expect(page.getByText('Your places are saved locally in this browser.')).toBeVisible()
   const remainingMarker = page.getByRole('button', { name: 'Place visited at 40.7128°, -74.006°', exact: true })
   await remainingMarker.focus()
   await remainingMarker.press('Enter')
   await expect(page.getByRole('button', { name: 'Remove visit at 40.7128°, -74.006°' })).toBeVisible()
 
   page.once('dialog', (dialog) => dialog.accept())
-  await page.getByRole('button', { name: 'Clear all' }).click()
+  await page.getByRole('button', { name: 'Clear all places' }).click()
   await expect(page.getByRole('button', { name: /^Place visited at/ })).toHaveCount(0)
 })
 
@@ -179,7 +179,7 @@ test('does not overwrite unreadable saved visits without explicit replacement', 
 
   page.once('dialog', (dialog) => dialog.accept())
   await page.getByRole('button', { name: 'Replace unreadable saved data' }).click()
-  await expect(page.getByText('Visits are saved in this browser.')).toBeVisible()
+  await expect(page.getByText('Your places are saved locally in this browser.')).toBeVisible()
   const replaced = await page.evaluate(() => JSON.parse(localStorage.getItem('travelbox.visits.v1')))
   expect(replaced).toHaveLength(1)
   expect(replaced[0]).toHaveLength(2)
