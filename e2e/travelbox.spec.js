@@ -246,6 +246,23 @@ test('keeps the panel, map controls, and attribution usable on a phone viewport'
 })
 
 
+test('should keep a western boundary marker on the same world copy as its box on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.addInitScript(() => {
+    localStorage.setItem('travelbox.visits.v1', '[[-27.940224,20],[80,40],[-10,0]]')
+  })
+
+  await page.goto('./')
+
+  const marker = page.getByRole('button', { name: 'Place visited at 20°, -27.9402°', exact: true })
+  await expect(marker).toBeInViewport()
+  const markerBounds = await marker.boundingBox()
+  const boxBounds = await page.locator('.leaflet-overlay-pane path:not([role="button"])').boundingBox()
+  expect(markerBounds.x + markerBounds.width / 2).toBeCloseTo(boxBounds.x, -1)
+  expect(markerBounds.x + markerBounds.width / 2).toBeLessThan(boxBounds.x + boxBounds.width)
+  await expect(marker).toHaveAttribute('stroke', '#b82019')
+})
+
 test('opens a marker card with a touch tap above the phone panel and removes the place', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true })
   const page = await context.newPage()

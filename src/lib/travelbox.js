@@ -135,7 +135,9 @@ export function createTravelBox(points) {
 }
 
 export function unwrapLongitude(longitude, west) {
-  return west + (((normalizeLongitude(longitude) - west) % 360) + 360) % 360
+  const offset = (((normalizeLongitude(longitude) - west) % 360) + 360) % 360
+  // Rounding at the western edge must not send a marker to the next world copy.
+  return west + (360 - offset < LONGITUDE_EPSILON ? 0 : offset)
 }
 
 export function isBoundaryVisit([longitude, latitude], box) {

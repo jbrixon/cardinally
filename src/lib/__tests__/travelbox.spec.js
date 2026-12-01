@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   addVisit,
   createTravelBox,
+  isBoundaryVisit,
   normalizeLongitude,
   parseStoredVisits,
   unwrapLongitude,
@@ -103,6 +104,36 @@ describe('createTravelBox', () => {
     expect(horizontalSpan.areaKm2).toBe(0)
     expect(horizontalSpan.northSouthKm).toBe(0)
     expect(pole.eastWestKm).toBe(0)
+  })
+})
+
+describe('unwrapLongitude', () => {
+  it('should keep a western boundary marker in its box despite rounding', () => {
+    const point = [-27.940224, 20]
+    const box = createTravelBox([point, [80, 40], [-10, 0]])
+
+    const longitude = unwrapLongitude(point[0], box.west)
+    const boundary = isBoundaryVisit(point, box)
+
+    expect(longitude).toBeCloseTo(box.west, 10)
+    expect(longitude).toBeLessThanOrEqual(box.east)
+    expect(boundary).toBe(true)
+  })
+
+  it('should place a marker across the date line in the same box', () => {
+    const west = 170
+
+    const longitude = unwrapLongitude(-170, west)
+
+    expect(longitude).toBe(190)
+  })
+
+  it('should still wrap a longitude genuinely west of the box', () => {
+    const west = 10
+
+    const longitude = unwrapLongitude(9.999999, west)
+
+    expect(longitude).toBeCloseTo(369.999999, 10)
   })
 })
 
