@@ -241,6 +241,10 @@ onMounted(() => {
       </p>
     </div>
   </aside>
+  <aside class="map-legend" aria-label="Map legend">
+    <p><span class="legend-marker legend-extreme" aria-hidden="true"></span>Geographical extremes</p>
+    <p><span class="legend-marker legend-visit" aria-hidden="true"></span>Other visits</p>
+  </aside>
   <div class="map-compass" aria-hidden="true">
     <span>N</span><img :src="`${baseUrl}cardinally-mark.svg`" alt="" width="56" height="56" />
   </div>
@@ -406,6 +410,44 @@ a:focus-visible {
   color: var(--green);
   text-underline-offset: 3px;
 }
+.map-legend {
+  position: absolute;
+  z-index: 500;
+  top: 202px;
+  right: 24px;
+  display: grid;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 3px 12px rgb(39 43 28 / 10%);
+  font-size: 12px;
+  pointer-events: none;
+}
+.map-legend p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.legend-marker {
+  flex: 0 0 auto;
+  border: 2px solid;
+  border-radius: 50%;
+}
+.legend-extreme {
+  width: 16px;
+  height: 16px;
+  border-color: var(--red);
+  background: rgb(196 42 32 / 90%);
+}
+.legend-visit {
+  width: 12px;
+  height: 12px;
+  margin-inline: 2px;
+  border-color: var(--green);
+  background: rgb(82 115 90 / 90%);
+}
 .map-compass {
   position: absolute;
   z-index: 500;
@@ -547,6 +589,9 @@ a:focus-visible {
   .map-compass {
     right: 16px;
     bottom: calc(56px + env(safe-area-inset-bottom) + 16px);
+  }
+  .map-legend {
+    display: none;
   }
   .map-compass img {
     width: 40px;
