@@ -28,3 +28,9 @@ At 640px and below, use a 72px header and a scrollable bottom panel capped at 48
 ## Map
 
 Retain OpenStreetMap attribution. Desaturate and warm only the tile layer; keep red and green overlays distinct. Geographic boundaries use a red dashed stroke with a light red fill. Do not seed visits or change the existing `travelbox.visits.v1` storage key during a visual rebrand.
+
+## Sharing card
+
+“Share your range” opens a native modal dialog with a responsive image preview and PNG download. Generate the fixed 1080 × 1350 canvas client-side, inheriting the compass logo, palette, sans-serif data typography, and Georgia headings. Make the whole-number geographical area the dominant measurement, supported by whole-number north–south and east–west spans and the four named extremes. Wrap long place names to two lines, truncating with an ellipsis; use coordinates when names are unavailable.
+
+Use the bundled Natural Earth land outline with the existing range geometry, including date-line crossings, red dashed boundaries, and cardinal markers. Credit Natural Earth for the outline and OpenStreetMap contributors for place data on the card. Keep the preview within the viewport with dialog scrolling on smaller screens.

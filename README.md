@@ -41,3 +41,9 @@ The app links to its [source code on GitHub](https://github.com/jbrixon/cardinal
 ## Deploy
 
 Pushes to `main` deploy to [https://jbrixon.github.io/cardinally/](https://jbrixon.github.io/cardinally/) after lint, unit tests, the production build, and Chromium browser tests pass. Pull requests run the checks without deploying.
+
+## Sharing your range
+
+Use **Share your range** below the range statistics to preview and download a 1080 × 1350 PNG. Sharing requires a nonzero geographical area. The image is generated entirely in your browser and leaves the map and saved visits unchanged. It uses the existing compass identity and a bundled public-domain Natural Earth world outline, credited on the card.
+
+Place names selected during the current session are reused. For older visits and places added on the map, opening the preview requests names for up to four distinct extreme coordinates from Photon's reverse-geocoding endpoint. These requests send those coordinates to Photon; names remain in memory, and unavailable names fall back to coordinates. There is no backend, upload, or shareable URL.

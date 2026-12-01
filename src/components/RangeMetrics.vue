@@ -3,7 +3,7 @@ defineProps({
   travelBox: { type: Object, default: null },
   hasVisits: { type: Boolean, required: true }
 })
-defineEmits(['fit', 'clear'])
+defineEmits(['fit', 'clear', 'share'])
 
 const formatMetric = (value, digits = 1) =>
   value.toLocaleString(undefined, { maximumFractionDigits: digits })
@@ -29,6 +29,14 @@ const formatMetric = (value, digits = 1) =>
         <dd data-testid="east-west-span">{{ formatMetric(travelBox?.eastWestKm ?? 0) }} km</dd>
       </div>
     </dl>
+    <button
+      class="share-range-button"
+      type="button"
+      :disabled="!travelBox || travelBox.areaKm2 <= 0"
+      @click="$emit('share')"
+    >
+      Share your range
+    </button>
     <button type="button" :disabled="!travelBox" @click="$emit('fit')">Fit to your places</button>
     <button
       class="text-button clear-visits"
@@ -87,6 +95,15 @@ button:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+.share-range-button {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--paper);
+  min-height: 44px;
+}
+.share-range-button:hover:not(:disabled) {
+  background: #961b15;
 }
 .text-button {
   min-height: 30px;

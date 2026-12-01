@@ -1,9 +1,11 @@
 <script setup>
-import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onMounted, ref, watch } from 'vue'
 import MapCanvas from './MapCanvas.vue'
 import PlaceSearch from './PlaceSearch.vue'
 import RangeMetrics from './RangeMetrics.vue'
 import { addVisit, createTravelBox, parseStoredVisits } from '../lib/travelbox.js'
+
+const RangeShare = defineAsyncComponent(() => import('./RangeShare.vue'))
 
 const STORAGE_KEY = 'travelbox.visits.v1'
 const baseUrl = import.meta.env.BASE_URL
@@ -67,6 +69,8 @@ function expandForFocus() {
 }
 
 const points = ref([])
+const placeNames = ref({})
+const sharing = ref(false)
 const formError = ref('')
 const storageMode = ref('saved')
 const travelBox = computed(() => createTravelBox(points.value))
@@ -119,6 +123,7 @@ function addCoordinates(latitude, longitude) {
 
 function chooseSuggestion(suggestion) {
   if (!addCoordinates(suggestion.coordinates[1], suggestion.coordinates[0])) return
+  placeNames.value[points.value.at(-1).join(',')] = suggestion.label
   placeSearch.value.reset()
   nextTick(fitBox)
 }
@@ -219,6 +224,7 @@ onMounted(() => {
       <RangeMetrics
         :travel-box="travelBox"
         :has-visits="points.length > 0"
+        @share="sharing = true"
         @fit="fitBox"
         @clear="clearVisits"
       />
@@ -241,8 +247,17 @@ onMounted(() => {
       </p>
     </div>
   </aside>
+  <RangeShare
+    v-if="sharing"
+    :points="points"
+    :travel-box="travelBox"
+    :place-names="placeNames"
+    @close="sharing = false"
+  />
   <aside class="map-legend" aria-label="Map legend">
-    <p><span class="legend-marker legend-extreme" aria-hidden="true"></span>Geographical extremes</p>
+    <p>
+      <span class="legend-marker legend-extreme" aria-hidden="true"></span>Geographical extremes
+    </p>
     <p><span class="legend-marker legend-visit" aria-hidden="true"></span>Other visits</p>
   </aside>
   <div class="map-compass" aria-hidden="true">
